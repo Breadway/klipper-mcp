@@ -3,6 +3,10 @@ Klipper MCP Server Configuration
 Configure your Voron printer settings here.
 """
 import os
+from pathlib import Path
+
+# Checkout directory, so state file defaults follow the repo when it moves.
+BASE_DIR = Path(__file__).resolve().parent
 
 # =============================================================================
 # MOONRAKER CONNECTION
@@ -98,8 +102,8 @@ TOOL_NAMES = {
 # =============================================================================
 # MAINTENANCE TRACKING
 # =============================================================================
-MAINTENANCE_DATA_FILE = os.getenv("MAINTENANCE_DATA_FILE", "/home/biqu/klipper-mcp/data/maintenance.json")
-AUDIT_LOG_FILE = os.getenv("AUDIT_LOG_FILE", "/home/biqu/klipper-mcp/data/audit.log")
+MAINTENANCE_DATA_FILE = os.getenv("MAINTENANCE_DATA_FILE", str(BASE_DIR / "data" / "maintenance.json"))
+AUDIT_LOG_FILE = os.getenv("AUDIT_LOG_FILE", str(BASE_DIR / "data" / "audit.log"))
 
 # Maintenance intervals (in hours)
 MAINTENANCE_INTERVALS = {
@@ -114,7 +118,7 @@ MAINTENANCE_INTERVALS = {
 # =============================================================================
 # LED SCENES
 # =============================================================================
-LED_SCENES_FILE = os.getenv("LED_SCENES_FILE", "/home/biqu/klipper-mcp/scenes/led_scenes.json")
+LED_SCENES_FILE = os.getenv("LED_SCENES_FILE", str(BASE_DIR / "scenes" / "led_scenes.json"))
 
 # Aliases for backward compatibility
 MAINTENANCE_LOG_PATH = MAINTENANCE_DATA_FILE
