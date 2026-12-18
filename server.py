@@ -10,6 +10,7 @@ import os
 import sys
 import traceback
 from datetime import datetime
+from pathlib import Path
 from aiohttp import web
 from typing import Any, Callable, Dict, get_type_hints
 import html
@@ -147,7 +148,7 @@ def get_tool_description(tool_info):
 
 def audit_log(action: str, details: dict = None):
     """Write to audit log for security tracking."""
-    log_path = getattr(config, 'AUDIT_LOG_FILE', '/home/biqu/klipper-mcp/data/audit.log')
+    log_path = getattr(config, 'AUDIT_LOG_FILE', str(Path(__file__).resolve().parent / 'data' / 'audit.log'))
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
     
     entry = {
